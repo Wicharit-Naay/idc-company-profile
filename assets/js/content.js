@@ -1,6 +1,6 @@
 /* =========================================================
    ข้อมูลที่แก้ไขได้ง่าย (ไม่ต้องแตะโค้ดส่วนอื่น)
-   - PLATFORMS : ชื่อแพลตฟอร์ม รูป QR (qr) และลิงก์ (url) · ถ้า url ว่าง ปุ่มจะแสดง "รอลิงก์"
+   - PLATFORMS : ชื่อแพลตฟอร์ม รูป QR (qr) รูปหน้าจอ (shot, shotType: "phone" หรือ "web") และลิงก์ (url)
    - TEAM      : ชื่อ ตำแหน่ง และไฟล์รูปของทีมงาน (หน้า OUR TEAM)
    - TALLY_URL : ลิงก์ระบบ TALLY AI ERP
    ========================================================= */
@@ -8,10 +8,10 @@ window.DECK_CONTENT = {
   TALLY_URL: "https://tally-ai-th.up.railway.app/",
 
   PLATFORMS: [
-    { name: "Front-office",  icon: "office", qr: "assets/img/qr-front-office.png", url: "https://front-office.up.railway.app/login" },
-    { name: "TallyBotline",  icon: "line",   qr: "assets/img/qr-tallybotline.png", url: "https://line.me/R/ti/p/@389pnbme" },
-    { name: "NanoAiBot",     icon: "bot",    qr: "assets/img/qr-nanoaibot.png",    url: "https://line.me/R/ti/p/@631oyhiy" },
-    { name: "TallyApp",      icon: "app",    qr: "assets/img/qr-tallyapp.png",     url: "https://tally-ai-th.up.railway.app/" }
+    { name: "Front-office",  icon: "office", qr: "assets/img/qr-front-office.png", shot: "assets/img/shot-front-office.webp", shotType: "web",   url: "https://front-office.up.railway.app/login" },
+    { name: "TallyBotline",  icon: "line",   qr: "assets/img/qr-tallybotline.png", shot: "assets/img/shot-tallybotline.webp", shotType: "phone", url: "https://line.me/R/ti/p/@389pnbme" },
+    { name: "NanoAiBot",     icon: "bot",    qr: "assets/img/qr-nanoaibot.png",    shot: "assets/img/shot-nanoaibot.webp",    shotType: "phone", url: "https://line.me/R/ti/p/@631oyhiy" },
+    { name: "TallyApp",      icon: "app",    qr: "assets/img/qr-tallyapp.png",     shot: "assets/img/shot-tallyapp.webp",     shotType: "web",   url: "https://tally-ai-th.up.railway.app/" }
   ],
 
   /* OUR TEAM — ใส่รูปเพิ่ม: วางไฟล์ใน assets/img/team/ แล้วใส่ชื่อไฟล์ใน photo

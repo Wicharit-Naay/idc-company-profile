@@ -196,7 +196,7 @@ const ICON = {
     const kind = /line\.me/.test(p.url || '') ? 'LINE Official Account' : 'Web Application';
     const host = live ? p.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'รอลิงก์';
     const s = document.createElement('section');
-    s.className = 'slide s-plat1';
+    s.className = 'slide s-plat1' + (p.shot ? ' has-shot' : '');
     s.dataset.title = 'About · ' + p.name;
     s.style.cssText = `--g1:${g1};--g2:${g2}`;
     s.innerHTML = `<header class="hd" data-t="ABOUT THE COMPANY" data-tag="“TECH-DRIVEN ORGANIZATION”"></header>
@@ -209,6 +209,9 @@ const ICON = {
         <p class="host rv l" style="--d:450">${esc(host)}</p>
         ${live ? `<a class="open rv" style="--d:550" href="${esc(p.url)}" target="_blank" rel="noopener">เปิด ${esc(p.name)} <span aria-hidden="true">↗</span></a>` : `<span class="open wait rv" style="--d:550">รอลิงก์</span>`}
       </div>
+      ${p.shot ? `<div class="shot ${p.shotType === 'phone' ? 'phone' : 'web'} rv z" style="--d:250">
+        ${p.shotType === 'phone' ? '<i class="notch"></i>' : '<div class="bbar"><i></i><i></i><i></i><span>' + esc(host) + '</span></div>'}
+        <img src="${esc(p.shot)}" alt="ตัวอย่างหน้าจอ ${esc(p.name)}"></div>` : ''}
       <div class="qrc rv r" style="--d:300">
         ${p.qr ? `<img src="${esc(p.qr)}" alt="QR Code ${esc(p.name)}">` : ''}
         <span>สแกนเพื่อเปิด ${esc(p.name)}</span>

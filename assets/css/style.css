@@ -364,6 +364,25 @@ a{color:inherit}
 .ptabs button.on{background:linear-gradient(90deg,var(--g1),var(--g2));border-color:transparent;color:#fff}
 .ptabs button.on b{color:rgba(255,255,255,.75)}
 
+/* platform slide with screenshot */
+.has-shot .pl-l{width:580px}
+.has-shot .pl-l h3{font-size:76px}
+.has-shot .pl-l .host{font-size:22px}
+.has-shot .pl-l .open{height:74px;padding:0 34px;font-size:27px}
+.has-shot .qrc{left:1470px;top:250px;width:340px;height:470px;border-radius:34px;gap:18px;box-shadow:0 0 0 8px color-mix(in srgb,var(--g2) 18%,#fff),0 30px 60px rgba(13,43,78,.14)}
+.has-shot .qrc img{width:280px;height:280px}
+.has-shot .qrc span{font-size:20px;text-align:center;padding:0 20px}
+.shot{position:absolute;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.shot.phone{left:900px;top:150px;width:390px;height:792px;border-radius:52px;border:12px solid #0d1b33;box-shadow:0 40px 80px rgba(13,43,78,.28)}
+.shot.phone .notch{position:absolute;left:50%;top:10px;width:110px;height:28px;margin-left:-55px;border-radius:20px;background:#0d1b33;z-index:2}
+.shot.phone img{padding-top:40px;background:#fff}
+.shot.web{left:690px;top:250px;width:740px;height:480px;border-radius:20px;box-shadow:0 0 0 1px #d4e0ec,0 40px 80px rgba(13,43,78,.22)}
+.shot.web .bbar{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#eef2f7;border-bottom:1px solid #dbe4ee}
+.shot.web .bbar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.shot.web .bbar i:nth-child(2){background:#febc2e}.shot.web .bbar i:nth-child(3){background:#28c840}
+.shot.web .bbar span{margin-left:14px;flex:1;height:26px;border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:14px;color:#5a6b85;white-space:nowrap;overflow:hidden}
+.shot.web img{height:calc(100% - 40px)}
+
 /* ================= ZOOM + PEN ================= */
 .zoomer{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transition:transform .35s var(--ease)}
 body.zoomed .zoomer{will-change:transform}
