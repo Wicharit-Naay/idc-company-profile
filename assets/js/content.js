@@ -18,7 +18,7 @@ window.DECK_CONTENT = {
      (แนะนำรูปพื้นหลังโปร่งใส .png/.webp ครึ่งตัว · ถ้าเป็นรูปปกติให้ใส่ full: true เพื่อให้เต็มวงกลม) */
   TEAM: [
     { id: "ceo",        name: "อุเทน เลานำทา",        role: "Co-Founder & CEO",           photo: "assets/img/team2/ceo.webp" },
-    { id: "cfo",        name: "นันท์ธนัชฐ์ อาษาวงศ์",   role: "Co-Founder & CFO",           photo: "assets/img/team2/cfo.webp" },
+    { id: "cfo",        name: "นันท์ธนัษฐ์ อาษาวงศ์",   role: "Co-Founder & CFO",           photo: "assets/img/team2/cfo.webp" },
     { id: "orathai",    name: "อรทัย ดุษฎีดำเกิง",      role: "Senior Accounting System",   photo: "assets/img/team2/orathai.webp", full: true },
     { id: "saharat",    name: "สหราช มหา",            role: "Senior Solution",            photo: "assets/img/team2/saharat.webp" },
     { id: "orawan-m",   name: "อรวรรณ บุญเป็ง",        role: "Accounting Manager",         photo: "assets/img/team2/orawan-m.webp" },
