@@ -21,15 +21,15 @@ window.DECK_CONTENT = {
     { id: "cfo",        name: "นันท์ธนัชฐ์ อาษาวงศ์",   role: "Co-Founder & CFO",           photo: "assets/img/team2/cfo.webp" },
     { id: "orathai",    name: "อรทัย ดุษฎีดำเกิง",      role: "Senior Accounting System",   photo: "assets/img/team2/orathai.webp", full: true },
     { id: "saharat",    name: "สหราช มหา",            role: "Senior Solution",            photo: "assets/img/team2/saharat.webp" },
-    { id: "orawan-m",   name: "อรวรณ บัญเป็ง",         role: "Accounting Manager",         photo: "assets/img/team2/orawan-m.webp" },
+    { id: "orawan-m",   name: "อรวรรณ บุญเป็ง",        role: "Accounting Manager",         photo: "assets/img/team2/orawan-m.webp" },
     { id: "phet",       name: "เพชร ช่วยกลาง",         role: "Senior Accounting System",   photo: "assets/img/team2/phet.webp" },
-    { id: "sirawit",    name: "ศิรวิชญ์ ยะมา",          role: "Senior Accounting System",   photo: "assets/img/team2/sirawit.webp" },
+    { id: "sirawit",    name: "สิรวิชญ์ ยะมา",          role: "Senior Accounting System",   photo: "assets/img/team2/sirawit.webp" },
     { id: "wichaya",    name: "วิชาฤทธิ์ ร้อยคำลือ",      role: "Accounting System",          photo: "assets/img/team2/wichaya.webp" },
     { id: "jiraphinya", name: "จิรภิญญา จันผาย",        role: "Accounting System",          photo: "assets/img/team2/jiraphinya.webp" },
     { id: "kittiphat",  name: "กิตติพัทธ์ ชาแพน",       role: "Accounting System",          photo: "assets/img/team2/kittiphat.webp" },
     { id: "namthip",    name: "น้ำทิพย์ โพธิ์งาม",        role: "Accountant",                 photo: "assets/img/team2/namthip.webp" },
     { id: "nattakorn",  name: "ณัฏฐากร กาดู",          role: "Accountant",                 photo: "assets/img/team2/nattakorn.webp" },
     { id: "wiphaporn",  name: "วิภาพร ของเดิม",         role: "Accountant",                 photo: "assets/img/team2/wiphaporn.webp" },
-    { id: "kham",       name: "คำ ลุงนา",              role: "Administrator",              photo: "assets/img/team2/kham.webp" }
+    { id: "kham",       name: "คำ ลุงมา",              role: "Administrator",              photo: "assets/img/team2/kham.webp" }
   ]
 };

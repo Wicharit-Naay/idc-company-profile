@@ -6,7 +6,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- brand header ---------- */
-$$('.hd').forEach(h => {
+function buildHd(h) {
   h.innerHTML = `<svg viewBox="0 0 1920 120" class="rv l" style="--du:1.1s">
     <polygon class="b1" points="0,0 395,0 315,120 0,120"/>
     <polygon class="b2" points="405,0 775,0 742,50 372,50"/>
@@ -14,7 +14,8 @@ $$('.hd').forEach(h => {
     <polygon class="b4" points="838,0 884,0 851,50 805,50"/>
     <polygon class="rule" points="930,84 1920,84 1920,104 917,104"/></svg>
     <h2 class="rv f" style="--d:150">${esc(h.dataset.t)}</h2>${h.dataset.tag ? `<p class="rv f" style="--d:300">${esc(h.dataset.tag)}</p>` : ''}`;
-});
+}
+$$('.hd').forEach(buildHd);
 
 /* ---------- milestone timeline ---------- */
 const MS = [
@@ -179,7 +180,7 @@ const ICON = {
   });
 }
 
-/* ---------- platforms ---------- */
+/* ---------- platforms: one slide each ---------- */
 {
   const ART = {
     office:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10.5 21v-3h3v3"/>',
@@ -187,18 +188,36 @@ const ICON = {
     bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13v1M15 13v1M9.5 17h5M2 13v2M22 13v2"/><circle cx="12" cy="3.5" r="1.2"/>',
     app:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/><rect x="9" y="6" width="2.5" height="2.5" rx=".5"/><rect x="12.5" y="6" width="2.5" height="2.5" rx=".5"/><rect x="9" y="10" width="2.5" height="2.5" rx=".5"/><rect x="12.5" y="10" width="2.5" height="2.5" rx=".5"/>'
   };
-  const G = ['linear-gradient(145deg,#0b2752,#1f63d6)','linear-gradient(145deg,#06a35a,#22c37a)','linear-gradient(145deg,#2f3384,#6a5cf5)','linear-gradient(145deg,#1f63d6,#22a6e4)'];
+  const G = [['#0b2752','#1f63d6'],['#06a35a','#22c37a'],['#2f3384','#6a5cf5'],['#1f63d6','#22a6e4']];
   const P = C.PLATFORMS || [];
-  $('#plats').innerHTML = P.map((p, i) => {
-    const live = /^https?:\/\//.test(p.url || '');
-    const btn = live
-      ? `<a class="go live" href="${esc(p.url)}" target="_blank" rel="noopener">เปิดแอป <span aria-hidden="true">↗</span></a>`
-      : `<span class="go wait" aria-disabled="true">รอลิงก์</span>`;
-    return `<article class="pf rv" style="--d:${250 + i * 150};--g:${G[i % 4]}">
-      <div class="top"><svg viewBox="0 0 24 24">${ART[p.icon] || ART.app}</svg><h3>${esc(p.name)}</h3><span class="n">0${i + 1}</span></div>
-      <div class="qr">${p.qr ? `<img src="${esc(p.qr)}" alt="QR Code ${esc(p.name)}">` : ''}</div>
-      <div class="bd">${btn}</div></article>`;
-  }).join('');
+  const slot = $('#platSlot');
+  P.forEach((p, i) => {
+    const live = /^https?:\/\//.test(p.url || ''), [g1, g2] = G[i % 4];
+    const kind = /line\.me/.test(p.url || '') ? 'LINE Official Account' : 'Web Application';
+    const host = live ? p.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : 'รอลิงก์';
+    const s = document.createElement('section');
+    s.className = 'slide s-plat1';
+    s.dataset.title = 'About · ' + p.name;
+    s.style.cssText = `--g1:${g1};--g2:${g2}`;
+    s.innerHTML = `<header class="hd" data-t="ABOUT THE COMPANY" data-tag="“TECH-DRIVEN ORGANIZATION”"></header>
+      <i class="pblob"></i>
+      <div class="pl-l">
+        <span class="pill pk rv l">แพลตฟอร์ม ${String(i + 1).padStart(2, '0')} / ${String(P.length).padStart(2, '0')}</span>
+        <div class="pic rv z" style="--d:150"><svg viewBox="0 0 24 24">${ART[p.icon] || ART.app}</svg></div>
+        <h3 class="rv l" style="--d:250">${esc(p.name)}</h3>
+        <span class="pill kind rv l" style="--d:350">${kind}</span>
+        <p class="host rv l" style="--d:450">${esc(host)}</p>
+        ${live ? `<a class="open rv" style="--d:550" href="${esc(p.url)}" target="_blank" rel="noopener">เปิด ${esc(p.name)} <span aria-hidden="true">↗</span></a>` : `<span class="open wait rv" style="--d:550">รอลิงก์</span>`}
+      </div>
+      <div class="qrc rv r" style="--d:300">
+        ${p.qr ? `<img src="${esc(p.qr)}" alt="QR Code ${esc(p.name)}">` : ''}
+        <span>สแกนเพื่อเปิด ${esc(p.name)}</span>
+      </div>
+      <nav class="ptabs rv" style="--d:700">${P.map((q, k) => `<button type="button" data-k="${k}" class="${k === i ? 'on' : ''}"><b>${String(k + 1).padStart(2, '0')}</b>${esc(q.name)}</button>`).join('')}</nav>`;
+    slot.before(s);
+    buildHd(s.querySelector('.hd'));
+  });
+  slot.remove();
 }
 
 /* ---------- dotted particle canvases ---------- */
@@ -268,10 +287,15 @@ function go(n, fromHash) {
   $('#cur').textContent = n + 1;
   $('#bar').style.width = ((n + 1) / N * 100) + '%';
   countUp(s);
+  if (typeof afterGo === 'function') afterGo();
   if (!fromHash) { try { history.replaceState(null, '', '#slide-' + (n + 1)); } catch (e) { try { location.hash = 'slide-' + (n + 1); } catch (_) {} } }
   if (reduce) requestAnimationFrame(paint);
 }
 const next = () => go(cur + 1), prev = () => go(cur - 1);
+$$('.ptabs button', stage).forEach(b => b.addEventListener('click', () => {
+  const sec = b.closest('.slide'), first = slides.indexOf(sec) - [...sec.parentElement.querySelectorAll('.s-plat1')].indexOf(sec);
+  go(first + +b.dataset.k);
+}));
 $('#next').addEventListener('click', next);
 $('#prev').addEventListener('click', prev);
 
@@ -329,7 +353,17 @@ addEventListener('resize', () => { if (ovw.classList.contains('open')) scaleThum
 
 /* keyboard */
 addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z') && penOn) { e.preventDefault(); undoInk(); return; }
   if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (!ovw.classList.contains('open')) {
+    if (e.key === 'p' || e.key === 'P') { setPen(!penOn); return; }
+    if (e.key === 'z' || e.key === 'Z') { setZoomMode(!zoomOn); return; }
+    if ((e.key === 'c' || e.key === 'C') && penOn) { clearInk(); return; }
+    if (e.key === '+' || e.key === '=') { zoomAt(960, 540, zoom * 1.5); return; }
+    if (e.key === '-' || e.key === '_') { zoomAt(960, 540, zoom / 1.5); return; }
+    if (e.key === '0') { resetZoom(); return; }
+    if (e.key === 'Escape' && (penOn || zoomOn || zoom > 1)) { setPen(false); setZoomMode(false); resetZoom(); return; }
+  }
   const k = e.key, open = ovw.classList.contains('open');
   if (k === 'Escape' && open) { closeOv(); return; }
   if (k === 'o' || k === 'O' || k === 'g' || k === 'G') { open ? closeOv() : openOv(); return; }
@@ -345,7 +379,7 @@ addEventListener('keydown', e => {
 let sx = null, sy = null;
 $('#vp').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
 $('#vp').addEventListener('touchend', e => {
-  if (sx === null) return;
+  if (sx === null || penOn || zoom > 1) { sx = null; return; }
   const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev();
   sx = null;
@@ -356,6 +390,96 @@ let idleT;
 function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (!ovw.classList.contains('open')) document.body.classList.add('idle'); }, 3000); }
 ['mousemove', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, wake, { passive: true }));
 wake();
+
+/* ---------- zoom ---------- */
+const zoomer = $('#zoomer'), zpill = $('#zpill');
+let zoom = 1, tx = 0, ty = 0, zoomOn = false;
+function applyZoom() {
+  zoomer.style.transform = zoom === 1 ? '' : `translate(${tx}px,${ty}px) scale(${zoom})`;
+  $('#zval').textContent = Math.round(zoom * 100) + '%';
+  zpill.classList.toggle('show', zoomOn || zoom > 1);
+  document.body.classList.toggle('zoomed', zoom > 1);
+}
+function clampPan() { tx = Math.min(0, Math.max(1920 * (1 - zoom), tx)); ty = Math.min(0, Math.max(1080 * (1 - zoom), ty)); }
+function zoomAt(px, py, z) {
+  z = Math.max(1, Math.min(4, z));
+  tx = px - (px - tx) * (z / zoom); ty = py - (py - ty) * (z / zoom); zoom = z;
+  if (zoom === 1) { tx = ty = 0; }
+  clampPan(); applyZoom();
+}
+function resetZoom() { zoom = 1; tx = ty = 0; applyZoom(); }
+function toStage(e) { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) * 1920 / r.width, (e.clientY - r.top) * 1080 / r.height]; }
+function setZoomMode(on) { zoomOn = on; if (on) setPen(false); document.body.classList.toggle('zmode', on); $('#zoomBtn').classList.toggle('act', on); applyZoom(); }
+$('#zoomBtn').addEventListener('click', () => setZoomMode(!zoomOn));
+$('#zIn').addEventListener('click', () => zoomAt(960, 540, zoom * 1.5));
+$('#zOut').addEventListener('click', () => zoomAt(960, 540, zoom / 1.5));
+$('#zReset').addEventListener('click', resetZoom);
+$('#vp').addEventListener('wheel', e => {
+  if (!(zoomOn || zoom > 1 || e.ctrlKey)) return;
+  e.preventDefault();
+  const [x, y] = toStage(e);
+  zoomAt(x, y, zoom * Math.exp(-e.deltaY * 0.0022));
+}, { passive: false });
+let drag = null;
+$('#vp').addEventListener('pointerdown', e => {
+  if (penOn || ovw.classList.contains('open') || e.target.closest('.ctrl,.pal,.zpill')) return;
+  if (!(zoomOn || zoom > 1)) return;
+  if (!e.target.closest('a,button,video,input')) e.preventDefault();
+  drag = { x: e.clientX, y: e.clientY, tx, ty, moved: false };
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const r = stage.getBoundingClientRect(), k = 1920 / r.width;
+  const dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k;
+  if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+  if (drag.moved && zoom > 1) { tx = drag.tx + dx; ty = drag.ty + dy; clampPan(); applyZoom(); }
+});
+addEventListener('pointerup', e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.moved && zoomOn && !e.target.closest('a,button,video')) { const [x, y] = toStage(e); zoomAt(x, y, e.shiftKey || e.altKey ? zoom / 2 : zoom * 2); }
+});
+$('#vp').addEventListener('dblclick', e => { if (zoomOn || zoom > 1) resetZoom(); });
+
+/* ---------- pen (annotations, kept per slide until reload) ---------- */
+const ink = $('#ink'), ictx = ink.getContext('2d'), pal = $('#pal');
+const inkData = {};
+let penOn = false, penC = '#ff3b30', penW = 8, penHL = false, stroke = null;
+function setPen(on) { penOn = on; if (on) setZoomMode(false); document.body.classList.toggle('pen', on); $('#penBtn').classList.toggle('act', on); pal.classList.toggle('show', on); }
+function strokesOf() { return inkData[cur] || (inkData[cur] = []); }
+function paintStroke(s) {
+  const p = s.pts; if (!p.length) return;
+  ictx.save();
+  ictx.globalAlpha = s.hl ? 0.38 : 1; ictx.strokeStyle = s.c; ictx.fillStyle = s.c;
+  ictx.lineWidth = s.hl ? s.w * 3.2 : s.w; ictx.lineCap = s.hl ? 'butt' : 'round'; ictx.lineJoin = 'round';
+  if (p.length === 1) { ictx.beginPath(); ictx.arc(p[0][0], p[0][1], ictx.lineWidth / 2, 0, 6.283); ictx.fill(); ictx.restore(); return; }
+  ictx.beginPath(); ictx.moveTo(p[0][0], p[0][1]);
+  for (let i = 1; i < p.length - 1; i++) { const mx = (p[i][0] + p[i + 1][0]) / 2, my = (p[i][1] + p[i + 1][1]) / 2; ictx.quadraticCurveTo(p[i][0], p[i][1], mx, my); }
+  const l = p[p.length - 1]; ictx.lineTo(l[0], l[1]); ictx.stroke(); ictx.restore();
+}
+function drawInk() { ictx.clearRect(0, 0, 1920, 1080); strokesOf().forEach(paintStroke); if (stroke) paintStroke(stroke); }
+function undoInk() { strokesOf().pop(); drawInk(); }
+function clearInk() { inkData[cur] = []; drawInk(); }
+const inkPt = e => { const r = ink.getBoundingClientRect(); return [(e.clientX - r.left) * 1920 / r.width, (e.clientY - r.top) * 1080 / r.height]; };
+ink.addEventListener('pointerdown', e => {
+  if (!penOn) return;
+  e.preventDefault(); ink.setPointerCapture(e.pointerId);
+  stroke = { c: penC, w: penW, hl: penHL, pts: [inkPt(e)] }; drawInk();
+});
+ink.addEventListener('pointermove', e => {
+  if (!stroke) return;
+  (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => stroke.pts.push(inkPt(ev)));
+  drawInk();
+});
+const endStroke = () => { if (!stroke) return; strokesOf().push(stroke); stroke = null; drawInk(); };
+ink.addEventListener('pointerup', endStroke); ink.addEventListener('pointercancel', endStroke);
+$('#penBtn').addEventListener('click', () => setPen(!penOn));
+$('#penOff').addEventListener('click', () => setPen(false));
+$('#inkUndo').addEventListener('click', undoInk);
+$('#inkClear').addEventListener('click', clearInk);
+$$('.pal .sw').forEach(b => b.addEventListener('click', () => { $$('.pal .sw').forEach(x => x.classList.remove('on')); b.classList.add('on'); penC = b.dataset.c; penHL = !!b.dataset.hl; }));
+$$('.pal .sz').forEach(b => b.addEventListener('click', () => { $$('.pal .sz').forEach(x => x.classList.remove('on')); b.classList.add('on'); penW = +b.dataset.w; }));
+function afterGo() { resetZoom(); stroke = null; drawInk(); }
 
 go(fromHash(), true);
 }
